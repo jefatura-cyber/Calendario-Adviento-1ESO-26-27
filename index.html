@@ -134,7 +134,7 @@ const $=id=>document.getElementById(id);function read(){try{return JSON.parse(lo
 const SYNC_ENDPOINT=String(window.ADV_SYNC_URL||'').trim();
 let syncTimer=null,syncBusy=false,syncQueued=false,lastSynced='';
 function sendRemote(action,force){
- if(!SYNC_ENDPOINT||!/^https:\/\/script\.google\.com\/macros\/s\//.test(SYNC_ENDPOINT))return;
+ if(!SYNC_ENDPOINT||!/^https:\/\/script\.google\.com\/(?:macros\/|a\/macros\/[^/]+\/)s\//.test(SYNC_ENDPOINT))return;
  const u=user();if(!current||!u||!/^1A[A-Z0-9-]{2,22}$/.test(current))return;
  const snapshot={action,code:current,theme:u.theme,level:u.level,done:u.done||{}};
  const serialized=JSON.stringify(snapshot);
