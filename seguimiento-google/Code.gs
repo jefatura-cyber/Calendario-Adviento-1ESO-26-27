@@ -160,7 +160,7 @@ function saveProgress(payload) {
   }finally{lock.releaseLock();}
 }
 function advBridge_(){
-  return String.raw\`
+  return String.raw`
 (function(){
  var migration=window.ADV_OLD_PROGRESS;
  var activeCode='',busy=false,again=false,timer=0;
@@ -213,5 +213,5 @@ function advBridge_(){
   showPlay();recordVisit();
  }
 })();
-\`;
+`;
 }
