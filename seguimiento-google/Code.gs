@@ -12,7 +12,9 @@ const ADV_MAX = 30;
 const ADV_SOURCE = 'https://raw.githubusercontent.com/jefatura-cyber/Calendario-Adviento-1ESO-26-27/main/index.html';
 const ADV_SHEET = 'https://docs.google.com/spreadsheets/d/' + ADV_BOOK_ID + '/edit';
 
-function doGet(e) {
+function doGet(e) { return advRender_(e && e.parameter && e.parameter.p); }
+function doPost(e) { return advRender_(e && e.parameter && e.parameter.p); }
+function advRender_(raw) {
   const who = advEmail_();
   if (!who) {
     return HtmlService.createHtmlOutput('<meta charset="utf-8"><h2>Cuenta del instituto necesaria</h2><p>Abre este enlace con tu cuenta @iesciudaddecoin.es. Si ya la has iniciado, contacta con tu profesora.</p>');
@@ -27,7 +29,7 @@ function doGet(e) {
     if (who === ADV_OWNER) {
       html = html.replace('<button id="teacherOpen"', '<a target="_blank" rel="noopener" href="' + ADV_SHEET + '" class="btn ghost tiny">📊 Seguimiento privado</a><button id="teacherOpen"');
     }
-    const migration = advParseMigration_(e && e.parameter && e.parameter.p);
+    const migration = advParseMigration_(raw);
     const safeMigration = JSON.stringify(migration).replace(/</g, '\\u003c');
     html = html.replace('</body></html>', '<script>window.ADV_OLD_PROGRESS=' + safeMigration + ';</script><script>' + advBridge_() + '</script></body></html>');
     return HtmlService.createHtmlOutput(html).setTitle('Calendario de Adviento · IES Ciudad de Coín');
@@ -101,8 +103,7 @@ function advClean_(raw) {
 function advParseMigration_(encoded) {
   if (!encoded || String(encoded).length>4000) return null;
   try {
-    const text=Utilities.newBlob(Utilities.base64Decode(String(encoded))).getDataAsString('UTF-8');
-    const data=JSON.parse(text);
+    const data=JSON.parse(String(encoded));
     if(data.v!==1||!Array.isArray(data.d)||data.d.length>24)return null;
     const done={};
     for(const entry of data.d){
