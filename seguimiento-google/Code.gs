@@ -17,7 +17,7 @@ function doPost(e) { return advRender_(e && e.parameter && e.parameter.p); }
 function advRender_(raw) {
   const who = advEmail_();
   if (!who) {
-    return HtmlService.createHtmlOutput('<meta charset="utf-8"><h2>Cuenta del instituto necesaria</h2><p>Abre este enlace con tu cuenta @iesciudaddecoin.es. Si ya la has iniciado, contacta con tu profesora.</p>');
+    return HtmlService.createHtmlOutput('<meta charset="utf-8"><h2>Cuenta del instituto necesaria</h2><p>Inicia sesión con tu cuenta @iesciudaddecoin.es y vuelve al calendario anterior para pulsar otra vez «Enviar mis avances al instituto». Si ya la has iniciado, contacta con tu profesora.</p>');
   }
   try {
     const response = UrlFetchApp.fetch(ADV_SOURCE, {muteHttpExceptions:true});
@@ -111,6 +111,8 @@ function advParseMigration_(encoded) {
       const day=Number(entry[0]),status=entry[1],stars=Number(entry[2]);
       if(!Number.isInteger(day)||day<1||day>24||!['done','pending','redo'].includes(status))continue;
       done[String(day)]={status,stars:Number.isFinite(stars)?Math.max(0,Math.min(10,stars)):0};
+      if(typeof entry[3]==='string')done[String(day)].text=entry[3].slice(0,250);
+      if(typeof entry[4]==='string')done[String(day)].method=entry[4].slice(0,30);
     }
     return advClean_({code:data.c,theme:data.t,level:data.l,done});
   }catch(err){console.error('Migración inválida: '+err);return null;}
