@@ -255,7 +255,7 @@ function syncMyPreviousProgress(){
  for(let day=1;day<=24;day++){
    const entry=u.done&&u.done[day];
    if(!entry||!['done','pending','redo'].includes(entry.status))continue;
-   stages.push([day,entry.status,Math.max(0,Math.min(10,Number(entry.stars)||0))]);
+   stages.push([day,entry.status,Math.max(0,Math.min(10,Number(entry.stars)||0)),String(entry.text||'').slice(0,250),String(entry.method||'').slice(0,30)]);
  }
  const payload=JSON.stringify({v:1,c:current,t:u.theme,l:u.level,d:stages});
  if(payload.length>4000){alert('No se puede transferir el progreso. Conserva tus avances en este navegador.');return;}
